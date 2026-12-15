@@ -1,0 +1,237 @@
+# =============================================================================
+# RnB Framework Configuration
+# =============================================================================
+#
+# This file configures all components of the RnB (Rational and Behavioral)
+# framework for LLM agents.
+#
+# IMPORTANT: API keys should NEVER be stored here. Use environment variables:
+#   - OPENAI_API_KEY
+#   - ANTHROPIC_API_KEY
+#
+# Environment variables can override any setting here with RNB_ prefix:
+#   - RNB_REDIS_HOST
+#   - RNB_REDIS_PORT
+#   - RNB_LLM_PROVIDER
+#   - RNB_LLM_MODEL
+#   - RNB_OPERATOR_MODE
+#
+# Usage:
+#   config = RnBConfig.from_yaml("config/rnb_config.yaml")
+#   agent = RnBAgent.create("my_agent", adjectives=["organized"], config=config)
+#
+# =============================================================================
+
+
+# -----------------------------------------------------------------------------
+# Redis Configuration
+# -----------------------------------------------------------------------------
+# Redis stores the symbolic personality state (M.A) for each agent:
+# - Traits (FFM/NEO PI-R): stable personality dimensions
+# - Moods: dynamic short-term emotional states
+# - Affects: relationship-specific dispositions
+# - Schemes: granular behavioral activation levels
+#
+# Requirements:
+# - Redis server running and accessible
+# - docker-compose.yml provides a default Redis setup
+#
+redis:
+  # Redis server hostname
+  # Default: localhost
+  # Override: RNB_REDIS_HOST environment variable
+  host: localhost
+  
+  # Redis server port
+  # Default: 6379 (standard Redis port)
+  # Override: RNB_REDIS_PORT environment variable
+  port: 6379
+  
+  # Redis database number (0-15)
+  # Use different numbers to isolate environments (dev=0, test=1, etc.)
+  # Default: 0
+  db: 0
+  
+  # Redis password (optional)
+  # SECURITY: Prefer REDIS_PASSWORD environment variable instead of storing here
+  # password: null
+
+
+# -----------------------------------------------------------------------------
+# ChromaDB Configuration
+# -----------------------------------------------------------------------------
+# ChromaDB stores vector embeddings for semantic memory search:
+# - M.U (User Model): preferences, expertise, personal context
+# - M.S (Session Model): conversation history, dialogue turns
+# - M.T (Task Model): goals, progress tracking
+#
+# Unlike Redis (fast key-value), ChromaDB enables semantic search
+# over memories using vector similarity.
+#
+chroma:
+  # Directory for ChromaDB persistence
+  # Should be writable with sufficient disk space
+  # Default: ./data/chroma
+  persist_directory: ./data/chroma
+  
+  # Prefix for agent-specific collections
+  # Each agent gets collection: {prefix}_{agent_id}
+  # Default: rnb
+  collection_prefix: rnb
+
+
+# -----------------------------------------------------------------------------
+# LLM Configuration
+# -----------------------------------------------------------------------------
+# Configure the Large Language Model backend.
+#
+# Supported providers:
+#   - local: Ollama or other OpenAI-compatible local servers
+#   - openai: OpenAI API (GPT-4, GPT-3.5, etc.)
+#   - anthropic: Anthropic API (Claude 3.5 Sonnet, etc.)
+#
+# API KEYS: Always use environment variables, never store here:
+#   - OPENAI_API_KEY for OpenAI
+#   - ANTHROPIC_API_KEY for Anthropic
+#
+llm:
+  # LLM provider selection
+  # Values: local, openai, anthropic
+  # Default: local
+  # Override: RNB_LLM_PROVIDER environment variable
+  provider: local
+  
+  # Model identifier
+  # Examples:
+  #   - local: llama3.2:3b, mistral:7b, codellama:13b
+  #   - openai: gpt-4, gpt-4-turbo, gpt-3.5-turbo
+  #   - anthropic: claude-3-5-sonnet-20241022, claude-3-opus-20240229
+  # Default: llama3.2:3b
+  # Override: RNB_LLM_MODEL environment variable
+  model: llama3.2:3b
+  
+  # Custom base URL (mainly for local provider)
+  # Default for local: http://localhost:11434/v1 (Ollama)
+  # Set to null to use default for each provider
+  # base_url: null
+  
+  # Request timeout in seconds
+  # Increase for slower models or complex prompts
+  # Default: 60.0
+  timeout: 60.0
+  
+  # Default sampling temperature (0.0-2.0)
+  # Lower = more deterministic, higher = more creative
+  # Personality experiments often use 0.7
+  # Default: 0.7
+  temperature: 0.7
+  
+  # Default maximum tokens in response
+  # Adjust based on expected response length
+  # Default: 1000
+  max_tokens: 1000
+
+
+# -----------------------------------------------------------------------------
+# Influence Operator Configuration
+# -----------------------------------------------------------------------------
+# Configure the Behavioral Engine (B) - how personality affects responses.
+#
+# The influence system modifies LLM prompts based on personality state.
+# Different modes offer different approaches:
+#
+# Mode comparison:
+#   - gloss: Uses psychologically-grounded expressions from WordNet/Goldberg
+#            Recommended for research experiments
+#   - hardcoded: Uses handcrafted templates per trait
+#                Simpler but less nuanced
+#   - hybrid: Both systems (gloss first, then hardcoded)
+#             Maximum personality influence
+#   - none: No personality influence (baseline for experiments)
+#
+operators:
+  # Operator mode selection
+  # Values: gloss, hardcoded, hybrid, none
+  # Default: gloss
+  # Override: RNB_OPERATOR_MODE environment variable
+  #
+  # Recommendations:
+  #   - Research experiments: gloss (psychologically grounded)
+  #   - Ablation studies: none (baseline)
+  #   - Maximum effect: hybrid
+  mode: gloss
+  
+  # Gloss activation threshold (0.0-1.0)
+  # Minimum scheme intensity to activate gloss retrieval
+  # Lower = more glosses, higher = only strong personality traits
+  # Default: 0.3
+  gloss_threshold: 0.3
+  
+  # Gloss context generation style
+  # Values:
+  #   - descriptive: "You tend to be..." (explanatory)
+  #   - prescriptive: "Be..." (directive)
+  #   - concise: Keywords only (minimal tokens)
+  #   - narrative: Woven sentences (natural flow)
+  # Default: descriptive
+  gloss_style: descriptive
+  
+  # Maximum glosses in behavioral context
+  # More glosses = richer personality context but more tokens
+  # Default: 6
+  max_glosses: 6
+
+
+# -----------------------------------------------------------------------------
+# Resource Configuration
+# -----------------------------------------------------------------------------
+# Path to RnB resource data files.
+#
+# Resources include:
+#   - neopiradj.yaml: 876 personality adjectives with FFM mappings
+#   - schemes.yaml: 70 behavioral schemes with glosses
+#   - archetypes.yaml: Predefined personality profiles
+#
+resources:
+  # Path to resource data directory
+  # Set to null to use package defaults (src/rnb/resources/data/)
+  # Only set this if using custom/modified resource files
+  # data_path: null
+
+
+# =============================================================================
+# Environment-Specific Configurations
+# =============================================================================
+#
+# For different environments, create separate files:
+#   - config/rnb_config.yaml (default/development)
+#   - config/rnb_config.test.yaml (testing)
+#   - config/rnb_config.prod.yaml (production)
+#
+# Or use environment variables to override specific settings.
+#
+# Example for testing with no persistence:
+# ```yaml
+# redis:
+#   db: 1  # Separate database for tests
+# chroma:
+#   persist_directory: ./data/chroma_test
+# llm:
+#   provider: local
+#   model: llama3.2:3b
+# operators:
+#   mode: none  # Baseline for comparison
+# ```
+#
+# Example for production with OpenAI:
+# ```yaml
+# llm:
+#   provider: openai
+#   model: gpt-4-turbo
+#   timeout: 120.0
+# operators:
+#   mode: gloss
+#   gloss_threshold: 0.4
+# ```
+#
+# =============================================================================

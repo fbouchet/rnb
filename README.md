@@ -163,6 +163,75 @@ poetry run python -c "import rnb; print(rnb.__version__)"
 
 ## 📖 Quick Start
 
+### Quickest Start: RnBAgent Facade (Recommended)
+
+The simplest way to use RnB - a single class that handles everything:
+
+```python
+from rnb import RnBAgent
+
+# Create agent with personality from adjectives
+agent = RnBAgent.create(
+    agent_id="tutor_001",
+    adjectives=["organized", "friendly", "thorough"]
+)
+
+# Generate personality-consistent response
+response = agent.respond("Explain how recursion works")
+print(response)  # Response reflects organized, friendly personality
+
+# Update dynamic state (e.g., fatigue after interaction)
+agent.update_mood(energy=-0.1)
+
+# Access personality values
+from rnb import Trait
+print(f"Conscientiousness: {agent.get_trait(Trait.CONSCIENTIOUSNESS)}")
+```
+
+#### With Custom Configuration
+
+```python
+from rnb import RnBAgent, RnBConfig
+
+# Load configuration from YAML
+config = RnBConfig.from_yaml("config/rnb_config.yaml")
+
+# Or use defaults with environment overrides
+config = RnBConfig.from_default()
+
+agent = RnBAgent.create(
+    agent_id="assistant",
+    adjectives=["helpful", "patient"],
+    config=config
+)
+```
+
+#### Load Existing Agent
+
+```python
+# Load previously created agent
+agent = RnBAgent.load("tutor_001")
+
+# Or create if doesn't exist, load if it does (idempotent)
+agent = RnBAgent.create_or_load(
+    "tutor_001",
+    adjectives=["organized", "friendly"]
+)
+```
+
+#### Comparison: With vs Without Personality
+
+```python
+# With personality influence (uses operators)
+response_with = agent.respond("What is machine learning?")
+
+# Without personality (raw baseline)
+response_raw = agent.respond_raw("What is machine learning?")
+```
+
+For more control over individual components, see the detailed options below.
+
+
 ### Option A: Create Personality from Adjectives (Recommended)
 
 The most natural way to define personality using everyday adjectives:
@@ -631,13 +700,70 @@ Load in your code:
 from dotenv import load_dotenv
 load_dotenv()
 
-# Keys are now available via os.getenv()
+# Keys are available via os.getenv()
 client = LLMClient(
     provider=ModelProvider.OPENAI,
     model_name="gpt-4",
     api_key=os.getenv("OPENAI_API_KEY")
 )
 ```
+## ⚙️ Configuration
+
+RnB supports configuration via YAML files with environment variable overrides.
+
+### Configuration File
+
+Create `config/rnb_config.yaml` (see template in repository):
+
+```yaml
+redis:
+  host: localhost
+  port: 6379
+  db: 0
+
+llm:
+  provider: local          # local, openai, anthropic
+  model: llama3.2:3b
+  temperature: 0.7
+
+operators:
+  mode: gloss              # gloss, hardcoded, hybrid, none
+  gloss_threshold: 0.3
+  gloss_style: descriptive
+```
+
+### Environment Overrides
+
+Environment variables override YAML values:
+
+```bash
+# Override LLM provider
+export RNB_LLM_PROVIDER=openai
+export RNB_LLM_MODEL=gpt-4
+
+# Override Redis
+export RNB_REDIS_HOST=prod-redis
+
+# API keys (NEVER in YAML)
+export OPENAI_API_KEY=sk-...
+export ANTHROPIC_API_KEY=sk-ant-...
+```
+
+### Validation
+
+```python
+from rnb import RnBConfig
+
+config = RnBConfig.from_yaml("config/rnb_config.yaml")
+issues = config.validate()
+
+if issues:
+    for issue in issues:
+        print(f"⚠ {issue}")
+else:
+    print("Configuration valid ✓")
+```
+
 
 ### Complete Integration Example
 ```python
@@ -683,6 +809,9 @@ print("Response with high conscientiousness:")
 print(response)
 # Will be structured, detailed, thorough due to conscientiousness influences
 ```
+
+> **Note**: For simpler usage, see the [RnBAgent facade](#quickest-start-rnbagent-facade-recommended) 
+> which encapsulates all of the above in 3 lines.
 
 ## 🧠 Memory System (RnB Model M Extensions)
 
@@ -1348,8 +1477,11 @@ class CustomInfluence(InfluenceOperator):
 rnb4llm/
 ├── src/
 │   └── rnb/
-│       ├── console.py             # Console class + say_* convenience functions
-│       ├── logging.py             # configure_logging, RoleFormatter, role_logger
+│       ├── __init__.py            # Package root with RnBAgent, RnBConfig exports
+│       ├── agent.py               # RnBAgent facade (simplified entry point)
+│       ├── config.py              # RnBConfig (YAML + env configuration)
+│       ├── console.py             # Console output utilities (say_* convenience functions)
+│       ├── logging.py             # Logging configuration
 │       │
 │       ├── resources/                  # RnB WordNet/Scheme Resources
 │       │   ├── models.py               # TaxonomyPosition, GlossEntry, etc.
@@ -1420,7 +1552,9 @@ rnb4llm/
 │               ├── conftest.py    # Pytest fixtures
 │               └── test_conformity.py
 ├── tests/
-│   ├── unit/                      # Fast isolated tests
+│   ├── unit/                      # Unit tests (280+ tests, 98% coverage)
+│   │   ├── test_config.py         # Configuration tests
+│   │   ├── test_agent.py          # RnBAgent facade tests
 │   │   ├── test_personality_backend.py
 │   │   ├── test_personality_store.py
 │   │   ├── test_personality_manager.py
@@ -1438,6 +1572,7 @@ rnb4llm/
 │       └── test_cross_dimensional_effects.py
 │
 ├── examples/
+│   ├── demo_agent_facade.py        # RnBAgent facade demonstration
 │   ├── demo_resources.py           # Resources module demonstration
 │   ├── demo_personality.py         # Personality module demonstration
 │   ├── demo_gloss_influence.py     # Gloss-based influence demonstration
@@ -1445,6 +1580,9 @@ rnb4llm/
 │   ├── memory_aware_agent.py       # Full Model M (M.A + M.U + M.S + M.T)
 │   └── llm_basic_usage.py          # Simple LLM client examples
 |
+├── config/
+│   └── rnb_config.yaml            # Configuration template (documented)
+│
 ├── docker-compose.yml             # Redis service
 ├── pyproject.toml                 # Poetry dependencies
 └── README.md                      # This file

@@ -30,7 +30,7 @@ from pathlib import Path
 import yaml
 
 from ..resources import (
-    ModifiedAdjective,
+    ParsedPhrase,
     PersonalityResolver,
     PersonalitySpecification,
     PhraseParser,
@@ -325,7 +325,7 @@ class PersonalityStateFactory:
         self,
         agent_id: str,
         spec: "PersonalitySpecification",
-        modifier_map: dict[str, "ModifiedAdjective"],
+        modifier_map: dict[str, ParsedPhrase],
         weight_scaling: bool = True,
         default_intensity: float = 0.7,
     ) -> "PersonalityState":
