@@ -142,7 +142,7 @@ Maps to **RnB Behavioral Engine (B)**:
 
 - Python 3.12+
 - Redis (for personality state storage)
-- Poetry (package management)
+- uv (package management: https://docs.astral.sh/uv/)
 
 ### Setup
 ```bash
@@ -150,14 +150,14 @@ Maps to **RnB Behavioral Engine (B)**:
 git clone <repository-url>
 cd rnb4llm
 
-# Install dependencies with Poetry
-poetry install
+# Install dependencies (and spaCy's English model) with uv
+uv sync
 
 # Start Redis (using Docker)
 docker-compose up -d
 
 # Verify installation
-poetry run python -c "import rnb; print(rnb.__version__)"
+uv run python -c "import rnb; print(rnb.__version__)"
 # Should output: 0.1.0
 ```
 
@@ -254,7 +254,7 @@ docker-compose up -d
 ollama pull llama3.2:3b
 
 # Run the complete demonstration
-poetry run python examples/complete_rnb_agent.py
+uv run python examples/complete_rnb_agent.py
 ```
 
 This demonstrates:
@@ -441,24 +441,24 @@ print(final)  # -0.44
 Comprehensive unit tests for all components:
 ```bash
 # Run all unit tests
-poetry run pytest tests/unit/ -v
+uv run pytest tests/unit/ -v
 
 # Resources module (49 tests)
-poetry run pytest tests/unit/resources/ -v
+uv run pytest tests/unit/resources/ -v
 
 # Phrase parser with negation (35+ tests)
-poetry run pytest tests/unit/test_phrase_parser.py -v
-poetry run pytest tests/unit/test_spacy_parser.py -v
+uv run pytest tests/unit/test_phrase_parser.py -v
+uv run pytest tests/unit/test_spacy_parser.py -v
 
 # Personality module (42 tests)
-poetry run pytest tests/unit/personality/ -v
+uv run pytest tests/unit/personality/ -v
 
 # Influence operators
-poetry run pytest tests/unit/test_trait_based_operators.py -v
-poetry run pytest tests/unit/test_affect_mood_operators.py -v
+uv run pytest tests/unit/test_trait_based_operators.py -v
+uv run pytest tests/unit/test_affect_mood_operators.py -v
 
 # With coverage
-poetry run pytest tests/unit/ -v --cov=src/rnb --cov-report=html
+uv run pytest tests/unit/ -v --cov=src/rnb --cov-report=html
 
 # Open coverage report
 firefox htmlcov/index.html
@@ -472,12 +472,12 @@ End-to-end tests with actual LLM (requires Ollama running):
 ollama pull llama3.2:3b
 
 # Run integration tests
-poetry run pytest tests/integration/ -v -s
+uv run pytest tests/integration/ -v -s
 
 # Specific test suites
-poetry run pytest tests/integration/test_conscientiousness_effects.py -v -s
-poetry run pytest tests/integration/test_cooperation_effects.py -v -s
-poetry run pytest tests/integration/test_cross_dimensional_effects.py -v -s
+uv run pytest tests/integration/test_conscientiousness_effects.py -v -s
+uv run pytest tests/integration/test_cooperation_effects.py -v -s
+uv run pytest tests/integration/test_cross_dimensional_effects.py -v -s
 ```
 
 **Integration test coverage:**
@@ -508,10 +508,10 @@ poetry run pytest tests/integration/test_cross_dimensional_effects.py -v -s
 Unit and integration tests for M.U/M.S/M.T:
 ```bash
 # Unit tests for memory types, backend, store
-poetry run pytest tests/unit/test_memory*.py -v
+uv run pytest tests/unit/test_memory*.py -v
 
 # Integration tests with actual LLM
-poetry run pytest tests/integration/test_memory_integration.py -v -s
+uv run pytest tests/integration/test_memory_integration.py -v -s
 ```
 
 **Memory integration test coverage:**
@@ -1146,7 +1146,7 @@ Designed Personality (Archetype)
 
 See `examples/complete_rnb_agent.py` for a comprehensive demonstration:
 ```bash
-poetry run python examples/complete_rnb_agent.py
+uv run python examples/complete_rnb_agent.py
 ```
 
 **What it demonstrates:**
@@ -1190,7 +1190,7 @@ State Changes (this turn):
 
 See `examples/llm_basic_usage.py` for simple LLM client examples:
 ```bash
-poetry run python examples/llm_basic_usage.py
+uv run python examples/llm_basic_usage.py
 ```
 
 Includes:
@@ -1203,7 +1203,7 @@ Includes:
 
 See `examples/memory_aware_agent.py` for complete Model M demonstration:
 ```bash
-poetry run python examples/memory_aware_agent.py
+uv run python examples/memory_aware_agent.py
 ```
 
 **What it demonstrates:**
@@ -1446,7 +1446,7 @@ rnb4llm/
 │   └── llm_basic_usage.py          # Simple LLM client examples
 |
 ├── docker-compose.yml             # Redis service
-├── pyproject.toml                 # Poetry dependencies
+├── pyproject.toml                 # Project and dependencies (uv)
 └── README.md                      # This file
 ```
 
@@ -1528,21 +1528,18 @@ This is an academic research project led by François Bouchet (LIP6, Sorbonne Un
 # Clone and install
 git clone <repository-url>
 cd rnb4llm
-poetry install
-
-# Download SpaCy model (required for phrase parsing)
-python -m spacy download en_core_web_sm
+uv sync    # also installs spaCy's English model (en_core_web_sm)
 
 # Install pre-commit hooks
-poetry run pre-commit install
+uv run pre-commit install
 
 # Run tests before committing
-poetry run pytest tests/unit/ -v
+uv run pytest tests/unit/ -v
 
 # Format code
-poetry run black src/ tests/
-poetry run isort src/ tests/
-poetry run ruff check src/ tests/
+uv run black src/ tests/
+uv run isort src/ tests/
+uv run ruff check src/ tests/
 ```
 
 ### Guidelines

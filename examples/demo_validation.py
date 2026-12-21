@@ -17,13 +17,13 @@ Requirements:
     - pingouin installed: pip install pingouin
 
 Usage:
-    poetry run python examples/demo_validation.py
+    uv run python examples/demo_validation.py
 
     # With different model
-    poetry run python examples/demo_validation.py --model llama3.1:8b
+    uv run python examples/demo_validation.py --model llama3.1:8b
 
     # With commercial API
-    poetry run python examples/demo_validation.py --provider anthropic --model claude-3-5-sonnet-20241022
+    uv run python examples/demo_validation.py --provider anthropic --model claude-3-5-sonnet-20241022
 
 References:
     TIPI: Gosling, S. D., Rentfrow, P. J., & Swann, W. B., Jr. (2003).

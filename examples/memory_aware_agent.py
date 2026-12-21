@@ -12,7 +12,7 @@ Shows how memory complements personality:
 - Memory provides WHAT the agent remembers
 
 Usage:
-    poetry run python examples/memory_aware_agent.py
+    uv run python examples/memory_aware_agent.py
 """
 
 from rnb.console import blank, rule, say_agent, say_system, say_user, sep

@@ -15,7 +15,7 @@ Agent Profile: "Helpful Tutor"
 - Dynamic moods (energy decreases with interaction, satisfaction varies)
 
 Usage:
-    poetry run python examples/complete_rnb_agent.py
+    uv run python examples/complete_rnb_agent.py
 """
 
 from rnb.console import blank, rule, say_agent, say_model, say_system, say_user, sep

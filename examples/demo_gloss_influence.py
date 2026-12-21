@@ -13,7 +13,7 @@ Key concepts demonstrated:
 4. Using GlossBasedInfluence operator for prompt modification
 
 Run with:
-    poetry run python examples/demo_gloss_influence.py
+    uv run python examples/demo_gloss_influence.py
 """
 
 from rnb.console import blank, rule, say_agent, say_model, say_system
