@@ -48,20 +48,17 @@ notebooks = [
     "numpy",
     "matplotlib",
     "seaborn",
-    "papermill",
 ]
 # --- ML stack ---
 ml = ["scikit-learn"]
-# --- Project tooling ---
-research = [
-    "nbdev",
-    "dvc",
-]
 # --- Pretty console/logging output ---
 rich = ["rich>=13.9.0,<14"]
 
 [tool.uv]
 package = true
+# chromadb (<2) does not cap tokenizers, and its default embedding (ONNX MiniLM) calls
+# Tokenizer.enable_truncation, which tokenizers 1.0 removed.
+constraint-dependencies = ["tokenizers<1"]
 default-groups = "all"
 
 [tool.uv.sources]
