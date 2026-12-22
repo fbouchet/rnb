@@ -49,16 +49,14 @@ class EnthusiasmInfluence(InfluenceOperator):
     communication. Low extraversion agents are more reserved and measured."
     """
 
-    template = Template(
-        """{{ base_prompt }}
+    template = Template("""{{ base_prompt }}
 
 {% if extraversion > 0.5 %}
 Tone: Be enthusiastic and energetic in your response. Let your positive energy show.
 {% elif extraversion < -0.5 %}
 Tone: Be reserved and measured in your response. Maintain a calm, understated approach.
 {% endif %}
-"""
-    )
+""")
 
     def __init__(self):
         super().__init__(
@@ -94,16 +92,14 @@ class ExpressionInfluence(InfluenceOperator):
     Low extraversion agents are more restrained and formal."
     """
 
-    template = Template(
-        """{{ base_prompt }}
+    template = Template("""{{ base_prompt }}
 
 {% if extraversion > 0.6 %}
 Expression: Be expressive and engaging. Use vivid language and examples that bring the topic to life.
 {% elif extraversion < -0.6 %}
 Expression: Be measured and formal. Maintain professional restraint in expression.
 {% endif %}
-"""
-    )
+""")
 
     def __init__(self):
         super().__init__(
@@ -139,16 +135,14 @@ class SocialEnergyInfluence(InfluenceOperator):
     Low extraversion agents prefer concise, less interactive exchanges."
     """
 
-    template = Template(
-        """{{ base_prompt }}
+    template = Template("""{{ base_prompt }}
 
 {% if extraversion > 0.7 %}
 Engagement: Adopt an interactive, conversational approach. Engage actively with the topic and invite further discussion.
 {% elif extraversion < -0.7 %}
 Engagement: Keep the interaction focused and concise. Provide the information efficiently without extended engagement.
 {% endif %}
-"""
-    )
+""")
 
     def __init__(self):
         super().__init__(

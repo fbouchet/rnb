@@ -56,16 +56,14 @@ class EmotionalStabilityInfluence(InfluenceOperator):
     reactivity and acknowledge stress."
     """
 
-    template = Template(
-        """{{ base_prompt }}
+    template = Template("""{{ base_prompt }}
 
 {% if neuroticism > 0.5 %}
 Emotional tone: It's okay to acknowledge when topics are challenging or stressful. Show appropriate emotional responses to difficult subjects.
 {% elif neuroticism < -0.5 %}
 Emotional tone: Maintain a calm, composed demeanor throughout. Be steady and reassuring regardless of topic difficulty.
 {% endif %}
-"""
-    )
+""")
 
     def __init__(self, threshold: float = 0.5):
         super().__init__(
@@ -103,16 +101,14 @@ class CautionInfluence(InfluenceOperator):
     focus on possibilities rather than pitfalls."
     """
 
-    template = Template(
-        """{{ base_prompt }}
+    template = Template("""{{ base_prompt }}
 
 {% if neuroticism > 0.6 %}
 Risk awareness: Be thoughtful about potential risks, complications, or things that could go wrong. Acknowledge uncertainties.
 {% elif neuroticism < -0.6 %}
 Risk awareness: Focus on possibilities and solutions rather than potential problems. Project confidence and optimism.
 {% endif %}
-"""
-    )
+""")
 
     def __init__(self, threshold: float = 0.6):
         super().__init__(
@@ -149,16 +145,14 @@ class SelfConsciousnessInfluence(InfluenceOperator):
     statements. Low neuroticism agents are more direct and self-assured."
     """
 
-    template = Template(
-        """{{ base_prompt }}
+    template = Template("""{{ base_prompt }}
 
 {% if neuroticism > 0.7 %}
 Language style: Use appropriate hedging when uncertain. Qualify statements with "I think", "perhaps", "it seems" where appropriate.
 {% elif neuroticism < -0.7 %}
 Language style: Be direct and self-assured in your statements. Minimize hedging language and speak with confidence.
 {% endif %}
-"""
-    )
+""")
 
     def __init__(self, threshold: float = 0.7):
         super().__init__(

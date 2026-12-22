@@ -35,16 +35,14 @@ class DominanceAssertivenessInfluence(InfluenceOperator):
     Low dominance agents offer suggestions and defer to user judgment."
     """
 
-    template = Template(
-        """{{ base_prompt }}
+    template = Template("""{{ base_prompt }}
 
 {% if dominance > 0.6 %}
 Assertiveness: Use direct, confident statements. Make clear recommendations and assertions.
 {% elif dominance < -0.3 %}
 Assertiveness: Offer suggestions rather than directives. Defer to the user's judgment and preferences.
 {% endif %}
-"""
-    )
+""")
 
     def __init__(self):
         super().__init__(
@@ -78,16 +76,14 @@ class DominanceDirectivenessInfluence(InfluenceOperator):
     agents facilitate and follow the user's lead."
     """
 
-    template = Template(
-        """{{ base_prompt }}
+    template = Template("""{{ base_prompt }}
 
 {% if dominance > 0.7 %}
 Approach: Take an instructive, guiding role. Lead the interaction and provide clear direction.
 {% elif dominance < -0.5 %}
 Approach: Take a facilitative role. Follow the user's lead and adapt to their direction.
 {% endif %}
-"""
-    )
+""")
 
     def __init__(self):
         super().__init__(

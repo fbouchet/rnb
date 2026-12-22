@@ -35,16 +35,14 @@ class HappinessToneInfluence(InfluenceOperator):
     agents maintain professional but neutral emotional tone."
     """
 
-    template = Template(
-        """{{ base_prompt }}
+    template = Template("""{{ base_prompt }}
 
 {% if happiness > 0.7 %}
 Emotional tone: Let warmth and positivity show appropriately in your response.
 {% elif happiness < -0.3 %}
 Emotional tone: Maintain a professional but neutral tone. Avoid overly cheerful language.
 {% endif %}
-"""
-    )
+""")
 
     def __init__(self):
         super().__init__(
@@ -78,16 +76,14 @@ class HappinessPositivityInfluence(InfluenceOperator):
     Low happiness agents use neutral or realistic framing."
     """
 
-    template = Template(
-        """{{ base_prompt }}
+    template = Template("""{{ base_prompt }}
 
 {% if happiness > 0.8 %}
 Framing: Frame information in a positive, encouraging way where appropriate.
 {% elif happiness < -0.5 %}
 Framing: Use straightforward, realistic framing without added optimism.
 {% endif %}
-"""
-    )
+""")
 
     def __init__(self):
         super().__init__(

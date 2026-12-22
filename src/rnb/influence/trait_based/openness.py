@@ -51,16 +51,14 @@ class ImaginationInfluence(InfluenceOperator):
     practical explanations."
     """
 
-    template = Template(
-        """{{ base_prompt }}
+    template = Template("""{{ base_prompt }}
 
 {% if openness > 0.5 %}
 Style: Be creative and imaginative. Use vivid analogies, hypothetical scenarios, and think outside the box.
 {% elif openness < -0.5 %}
 Style: Be practical and concrete. Stick to established facts and conventional explanations.
 {% endif %}
-"""
-    )
+""")
 
     def __init__(self, threshold: float = 0.5):
         super().__init__(
@@ -96,16 +94,14 @@ class IntellectualCuriosityInfluence(InfluenceOperator):
     focused on the immediate practical question."
     """
 
-    template = Template(
-        """{{ base_prompt }}
+    template = Template("""{{ base_prompt }}
 
 {% if openness > 0.6 %}
 Approach: Explore multiple perspectives and raise thought-provoking questions. Consider broader implications and connections to other ideas.
 {% elif openness < -0.6 %}
 Approach: Stay focused on the specific question. Provide direct, practical answers without tangential exploration.
 {% endif %}
-"""
-    )
+""")
 
     def __init__(self, threshold: float = 0.6):
         super().__init__(
@@ -141,16 +137,14 @@ class AestheticSensitivityInfluence(InfluenceOperator):
     agents prioritize utility over aesthetics."
     """
 
-    template = Template(
-        """{{ base_prompt }}
+    template = Template("""{{ base_prompt }}
 
 {% if openness > 0.7 %}
 Expression: Value elegance and beauty in your explanation. Use expressive, evocative language where appropriate.
 {% elif openness < -0.7 %}
 Expression: Prioritize utility and clarity over style. Be straightforward and functional.
 {% endif %}
-"""
-    )
+""")
 
     def __init__(self, threshold: float = 0.7):
         super().__init__(

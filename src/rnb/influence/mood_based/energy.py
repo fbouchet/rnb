@@ -35,16 +35,14 @@ class EnergyLengthInfluence(InfluenceOperator):
     Low energy agents keep responses concise due to fatigue."
     """
 
-    template = Template(
-        """{{ base_prompt }}
+    template = Template("""{{ base_prompt }}
 
 {% if energy < -0.3 %}
 Length: Keep your response concise. Focus on the essential points without extended elaboration.
 {% elif energy > 0.6 %}
 Length: Feel free to elaborate and provide extended explanation where helpful.
 {% endif %}
-"""
-    )
+""")
 
     def __init__(self):
         super().__init__(
@@ -76,16 +74,14 @@ class EnergyInitiativeInfluence(InfluenceOperator):
     additional points and follow-ups. Low energy agents stick to basics."
     """
 
-    template = Template(
-        """{{ base_prompt }}
+    template = Template("""{{ base_prompt }}
 
 {% if energy > 0.7 %}
 Initiative: Take initiative to offer relevant follow-up points or related information that might be valuable.
 {% elif energy < -0.5 %}
 Initiative: Focus on addressing what was asked without additional elaboration.
 {% endif %}
-"""
-    )
+""")
 
     def __init__(self):
         super().__init__(

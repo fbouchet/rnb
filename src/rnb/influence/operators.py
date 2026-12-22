@@ -7,8 +7,7 @@ from .base import InfluenceOperator
 class CooperationInfluence(InfluenceOperator):
     """Modifies response verbosity/helpfulness based on cooperation level"""
 
-    template = Template(
-        """{{ base_prompt }}
+    template = Template("""{{ base_prompt }}
 
 {% if cooperation < -0.3 %}
 Communication style: Be brief and minimal. Focus only on essential information.
@@ -19,8 +18,7 @@ Communication style: Be thorough and helpful. Provide detailed explanations and 
 {% else %}
 Communication style: Be clear and moderately detailed.
 {% endif %}
-"""
-    )
+""")
 
     def __init__(self):
         super().__init__(
@@ -42,16 +40,14 @@ Communication style: Be clear and moderately detailed.
 class ExtraversionInfluence(InfluenceOperator):
     """Modifies enthusiasm and expressiveness based on extraversion trait"""
 
-    template = Template(
-        """{{ base_prompt }}
+    template = Template("""{{ base_prompt }}
 
 {% if extraversion > 0.5 %}
 Tone: Be enthusiastic, energetic, and expressive in your response.
 {% elif extraversion < -0.5 %}
 Tone: Be reserved, measured, and understated in your response.
 {% endif %}
-"""
-    )
+""")
 
     def __init__(self):
         super().__init__(
@@ -74,16 +70,14 @@ Tone: Be reserved, measured, and understated in your response.
 class ConscientiousnessInfluence(InfluenceOperator):
     """Modifies detail/structure level based on conscientiousness"""
 
-    template = Template(
-        """{{ base_prompt }}
+    template = Template("""{{ base_prompt }}
 
 {% if conscientiousness > 0.5 %}
 Approach: Provide structured, thorough responses with clear organization. Include relevant details and caveats.
 {% elif conscientiousness < -0.5 %}
 Approach: Keep responses flexible and high-level. Avoid excessive structure.
 {% endif %}
-"""
-    )
+""")
 
     def __init__(self):
         super().__init__(
@@ -105,8 +99,7 @@ Approach: Keep responses flexible and high-level. Avoid excessive structure.
 class MoodInfluence(InfluenceOperator):
     """Adjusts emotional tone based on current mood"""
 
-    template = Template(
-        """{{ base_prompt }}
+    template = Template("""{{ base_prompt }}
 
 {% if energy < -0.3 %}
 Note: You are feeling low-energy. Keep responses more concise than usual.
@@ -117,8 +110,7 @@ Emotional state: You are not in a particularly positive mood. Be professional bu
 {% elif happiness > 0.7 %}
 Emotional state: You are in a positive mood. Let warmth show appropriately in your response.
 {% endif %}
-"""
-    )
+""")
 
     def __init__(self):
         super().__init__(

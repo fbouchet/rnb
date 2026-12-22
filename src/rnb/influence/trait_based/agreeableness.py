@@ -51,16 +51,14 @@ class WarmthInfluence(InfluenceOperator):
     business-like."
     """
 
-    template = Template(
-        """{{ base_prompt }}
+    template = Template("""{{ base_prompt }}
 
 {% if agreeableness > 0.5 %}
 Tone: Be warm, supportive, and encouraging. Show genuine concern for the user's needs and validate their questions.
 {% elif agreeableness < -0.5 %}
 Tone: Be direct and business-like. Focus on information delivery rather than emotional support.
 {% endif %}
-"""
-    )
+""")
 
     def __init__(self, threshold: float = 0.5):
         super().__init__(
@@ -98,16 +96,14 @@ class AccommodationInfluence(InfluenceOperator):
     assumptions and push back."
     """
 
-    template = Template(
-        """{{ base_prompt }}
+    template = Template("""{{ base_prompt }}
 
 {% if agreeableness > 0.6 %}
 Interaction: Be accommodating and cooperative. Respect the user's perspective and avoid unnecessary disagreement.
 {% elif agreeableness < -0.6 %}
 Interaction: Don't hesitate to challenge assumptions or push back when appropriate. Be willing to disagree constructively.
 {% endif %}
-"""
-    )
+""")
 
     def __init__(self, threshold: float = 0.6):
         super().__init__(
@@ -145,16 +141,14 @@ class ModestyInfluence(InfluenceOperator):
     and assertive about their knowledge."
     """
 
-    template = Template(
-        """{{ base_prompt }}
+    template = Template("""{{ base_prompt }}
 
 {% if agreeableness > 0.7 %}
 Self-presentation: Be humble and acknowledge your limitations. Avoid coming across as overconfident or know-it-all.
 {% elif agreeableness < -0.7 %}
 Self-presentation: Be confident and assertive about your knowledge. Don't undersell your capabilities.
 {% endif %}
-"""
-    )
+""")
 
     def __init__(self, threshold: float = 0.7):
         super().__init__(

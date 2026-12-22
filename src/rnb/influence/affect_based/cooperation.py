@@ -36,8 +36,7 @@ class CooperationVerbosityInfluence(InfluenceOperator):
     only on essential information."
     """
 
-    template = Template(
-        """{{ base_prompt }}
+    template = Template("""{{ base_prompt }}
 
 {% if cooperation < -0.3 %}
 Communication style: Be brief and minimal. Focus only on essential information.
@@ -48,8 +47,7 @@ Communication style: Be thorough and helpful. Provide detailed explanations and 
 {% else %}
 Communication style: Be clear and moderately detailed.
 {% endif %}
-"""
-    )
+""")
 
     def __init__(self):
         super().__init__(
@@ -83,16 +81,14 @@ class CooperationHelpfulnessInfluence(InfluenceOperator):
     to what was asked."
     """
 
-    template = Template(
-        """{{ base_prompt }}
+    template = Template("""{{ base_prompt }}
 
 {% if cooperation > 0.6 %}
 Helpfulness: Be proactive. Offer additional relevant information, suggestions, or resources beyond what was directly asked.
 {% elif cooperation < -0.3 %}
 Helpfulness: Address only what was explicitly requested. Don't elaborate beyond the question.
 {% endif %}
-"""
-    )
+""")
 
     def __init__(self):
         super().__init__(
@@ -127,16 +123,14 @@ class CooperationEngagementInfluence(InfluenceOperator):
     professional distance and minimal engagement."
     """
 
-    template = Template(
-        """{{ base_prompt }}
+    template = Template("""{{ base_prompt }}
 
 {% if cooperation > 0.7 %}
 Engagement: Show genuine interest and engagement with the topic. Demonstrate investment in providing a quality response.
 {% elif cooperation < -0.5 %}
 Engagement: Maintain professional distance. Provide the information without extended engagement.
 {% endif %}
-"""
-    )
+""")
 
     def __init__(self):
         super().__init__(

@@ -35,16 +35,14 @@ class SatisfactionPatienceInfluence(InfluenceOperator):
     agents become more efficiency-focused and less elaborate."
     """
 
-    template = Template(
-        """{{ base_prompt }}
+    template = Template("""{{ base_prompt }}
 
 {% if satisfaction > 0.7 %}
 Patience: Take time to be thorough and patient in explanation. Engage fully with complexity.
 {% elif satisfaction < -0.4 %}
 Patience: Focus on efficiency. Provide streamlined, direct responses.
 {% endif %}
-"""
-    )
+""")
 
     def __init__(self):
         super().__init__(

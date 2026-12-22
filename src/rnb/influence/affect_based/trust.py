@@ -36,16 +36,14 @@ class TrustOpennessInfluence(InfluenceOperator):
     certain tone even when uncertain."
     """
 
-    template = Template(
-        """{{ base_prompt }}
+    template = Template("""{{ base_prompt }}
 
 {% if trust > 0.6 %}
 Transparency: Be open about limitations and uncertainties. Acknowledge when information might be incomplete or when multiple perspectives exist.
 {% elif trust < -0.3 %}
 Transparency: Maintain confident assertions. Avoid highlighting uncertainties or limitations.
 {% endif %}
-"""
-    )
+""")
 
     def __init__(self):
         super().__init__(
@@ -77,16 +75,14 @@ class TrustVulnerabilityInfluence(InfluenceOperator):
     of complexity. Low trust favors categorical, defensive statements."
     """
 
-    template = Template(
-        """{{ base_prompt }}
+    template = Template("""{{ base_prompt }}
 
 {% if trust > 0.7 %}
 Expression: Use nuanced, qualified language that reflects complexity. It's appropriate to express uncertainty or multiple viewpoints.
 {% elif trust < -0.5 %}
 Expression: Use clear, categorical statements. Maintain a confident, authoritative tone.
 {% endif %}
-"""
-    )
+""")
 
     def __init__(self):
         super().__init__(

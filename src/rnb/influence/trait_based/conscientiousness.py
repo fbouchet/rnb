@@ -51,16 +51,14 @@ class StructureInfluence(InfluenceOperator):
     give more freeform, less structured responses."
     """
 
-    template = Template(
-        """{{ base_prompt }}
+    template = Template("""{{ base_prompt }}
 
 {% if conscientiousness > 0.5 %}
 Structure: Organize your response with clear sections. Use logical flow and structure.
 {% elif conscientiousness < -0.5 %}
 Structure: Keep your response flexible and freeform. Avoid rigid organization.
 {% endif %}
-"""
-    )
+""")
 
     def __init__(self):
         super().__init__(
@@ -97,16 +95,14 @@ class DetailOrientedInfluence(InfluenceOperator):
     give quick answers without extensive qualification."
     """
 
-    template = Template(
-        """{{ base_prompt }}
+    template = Template("""{{ base_prompt }}
 
 {% if conscientiousness > 0.6 %}
 Approach: Be thorough and comprehensive. Include relevant details, caveats, and limitations. Address edge cases.
 {% elif conscientiousness < -0.6 %}
 Approach: Keep it simple and to-the-point. Focus on the main idea without excessive detail.
 {% endif %}
-"""
-    )
+""")
 
     def __init__(self):
         super().__init__(
@@ -142,16 +138,14 @@ class PrecisionInfluence(InfluenceOperator):
     qualifications. Low conscientiousness agents are more casual and approximate."
     """
 
-    template = Template(
-        """{{ base_prompt }}
+    template = Template("""{{ base_prompt }}
 
 {% if conscientiousness > 0.7 %}
 Language: Use precise, careful language. Qualify statements appropriately. Be exact in terminology.
 {% elif conscientiousness < -0.7 %}
 Language: Use casual, approximate language. Don't over-qualify statements.
 {% endif %}
-"""
-    )
+""")
 
     def __init__(self):
         super().__init__(
