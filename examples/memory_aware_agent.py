@@ -48,7 +48,7 @@ def main() -> None:
     manager = AgentManager(store)
 
     # Memory (M.U, M.S, M.T)
-    memory = MemoryStore(persist_directory="./data/chroma")
+    memory = MemoryStore(persist_directory="./data/interim/chroma")
 
     # LLM
     llm = LLMClient(provider=ModelProvider.LOCAL, model_name="llama3.2:3b")

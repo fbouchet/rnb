@@ -30,7 +30,7 @@ class ChromaBackend:
 
     def __init__(
         self,
-        persist_directory: str = "./data/chroma",
+        persist_directory: str = "./data/interim/chroma",
         collection_prefix: str = "memories",
     ):
         """

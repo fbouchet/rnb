@@ -762,7 +762,7 @@ We chose ChromaDB for memory storage because:
                      │
 ┌────────────────────▼────────────────────────────┐
 │              ChromaDB (Storage)                 │
-│  ./data/chroma/memories_{agent_id}/             │
+│  ./data/interim/chroma/memories_{agent_id}/     │
 └─────────────────────────────────────────────────┘
 ```
 
@@ -773,11 +773,11 @@ We chose ChromaDB for memory storage because:
 from rnb.memory import MemoryStore, MemoryType
 
 # Initialize with default persistence
-store = MemoryStore(persist_directory="./data/chroma")
+store = MemoryStore(persist_directory="./data/interim/chroma")
 
 # Or provide custom ChromaDB backend
 from rnb.memory import ChromaBackend
-backend = ChromaBackend(persist_directory="./data/chroma")
+backend = ChromaBackend(persist_directory="./data/interim/chroma")
 store = MemoryStore(backend=backend)
 ```
 
@@ -1028,7 +1028,7 @@ memory_store.add_user_memory(
   - Atomic updates
   - Real-time state changes
 
-- **Memories (M.U, M.S, M.T)**: ChromaDB (`./data/chroma/`)
+- **Memories (M.U, M.S, M.T)**: ChromaDB (`./data/interim/chroma/`)
   - Semantic search
   - Persistent on disk
   - Per-agent collections

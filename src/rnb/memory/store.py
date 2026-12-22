@@ -42,7 +42,7 @@ class MemoryStore:
     def __init__(
         self,
         backend: ChromaBackend | None = None,
-        persist_directory: str = "./data/chroma",
+        persist_directory: str = "./data/interim/chroma",
     ):
         """
         Initialize memory store.

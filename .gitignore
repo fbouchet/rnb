@@ -1,5 +1,7 @@
 .env
-/data/
+# Local data, outside git: data/ (raw/, interim/, processed/; the ChromaDB store is in
+# interim/chroma). In this clone it is a link to Nextcloud, hence no trailing slash.
+/data
 __pycache__/
 *.py[cod]
 .coverage
